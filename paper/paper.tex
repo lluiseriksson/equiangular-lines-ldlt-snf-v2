@@ -1,0 +1,421 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Integral Smith Normal Forms, Exact Rational LDLT Realizations, Generalized Hamming Weights, and Universal Seidel-Kronecker and Paley Hierarchies for Real Equiangular Lines},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\SNF}{\operatorname{SNF}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\nullity}{\operatorname{nullity}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spec}{\operatorname{spec}}
+
+\title{\textbf{Integral Smith Normal Forms, Exact Rational $LDL^T$ Realizations,\\
+Generalized Hamming Weights, and Universal Seidel--Kronecker\\
+and Paley Hierarchies for Real Equiangular Lines}}
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+\date{8 December 2026}
+\emergencystretch=1.5em
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop an exact algebraic, lattice-theoretic, and Smith normal form (SNF) framework over $\Z$, $\Q$, and quadratic number fields $\Q(\sqrt{p})$ for real equiangular line systems, resolving all gaps and overclaims of version~1 of \texttt{ARR-2026-2PKV0NF5DW8MTVFF} while establishing new general structural theorems.
+First, we formalize exact pivoted $LDL^T$ realization over arbitrary ordered subfields $K \subseteq \R$ ($\Q$ and $\Q(\sqrt{p})$) and prove unimodular switching-congruence invariance of the integral Gram Smith normal form $\SNF(G)$ across every Seidel switching class (Theorem~\ref{thm:ldlt}).
+Second, from an explicit $\Z^{24}$ realization $X_{276}$ orthogonal to $w = (1^{23}, -2)$ satisfying $X_{276} X_{276}^T = 9 G_{276}$ via the binary $[23, 12, 7]$ Golay code and Steiner system $S(4, 7, 23)$, we construct a four-functional nested hyperplane chain $V_{23}(276) \supset V_{22}(176) \supset V_{21}(126) \supset V_{20}(90) \supset V_{19}(72)$ using two octads $O_1, O_2$ with $|O_1 \cap O_2| = 2$, closing the dimension-$19$ omission of version~1 ($N(19) = 72$), demonstrating the $\R^{18}$ hyperplane barrier ($\le 56 < 57 = N(18)$) alongside the explicit $57$-line configuration $G_{57}$, determining all six exact integral SNFs ($\SNF(G_{276}) = (1, 2^{21}, 6, 0^{253})$ through $\SNF(G_{72}) = (1, 2^{16}, 12, 36, 0^{53})$ and $\SNF(G_{57}) = (1, 2^{16}, 4, 0^{39})$), and giving a self-contained coding-theoretic proof of Wei's bound $d_1(C) = 100 \implies d_2(C) = 150$ (Theorem~\ref{thm:golay}).
+Third, for any integer matrix $A \in \Z^{n \times n}$ and $t \ge 2$, we prove the universal unimodular $\GL_{nt}(\Z)$ Seidel--Kronecker block collapse $Q I_{nt} - A \otimes J_t \sim_{\Z} Q I_{n(t-2)} \oplus \begin{psmallmatrix} Q I_n - t A & -A \\ \mathbf{0} & Q I_n \end{psmallmatrix}$ (via the Kronecker shuffle $\Pi_{n,t}$), an exact $\SL_{2n}(\Z)$ conjugation at $Q = bt$ yielding prime-local $t^2(b I_n - A)$ SNF scaling, the exact opposite-sign-convention dichotomy ($S$ vs.\ $-S$), $r$-regular circulant perturbations, and explicit $u \times u$ Schur-complement border extensions (Theorem~\ref{thm:seidel}).
+Fourth, we give a self-contained five-line Galois-trace proof over $\Q(\sqrt{p})$ that $N_{1/(t\sqrt{p}+t-1)}((2t-1)h) = 2ht$ for every symmetric conference matrix $C_{2h}$ with non-square $p = 2h - 1$ (in particular every non-square Paley prime power $p = r^{2k+1} \equiv 1 \pmod 4$) and every $t \ge 2$, paired with zero-float $\Q(\sqrt{p})$ $LDL^T$ Gram certification and the explicit $p = 9 = 3^2$ triangular-graph $T(7)$ counterexample ($21 > 20$ lines in $\R^{15}$ at cosine $1/7$) establishing sharpness of the non-square hypothesis (Theorem~\ref{thm:paley} and Remark~\ref{rem:paley-square}).
+Fifth, we establish complete closed-form integral SNFs for the two-parameter block-clique families $G(2b-1; b^m)$ and $G(2b-1; b^m, 1)$ for all $b, m \ge 2$, specializing at $(b, m) = (4, 3)$ to $N_{1/7}(10) = 12$ and $N_{1/7}(11) = 13$ (Theorem~\ref{thm:block}).
+All results are verified by a self-auditing zero-float verifier ($804$ assertions, $8{,}618$ AST nodes, $0$ floats, $0$ true divisions, $7/7$ adversarial \texttt{pytest}) and $20$ modular Mathlib-free Lean~4.36.0 theorems (\texttt{-DwarningAsError=true}, zero \texttt{sorryAx}).
+\end{abstract}
+
+\section{Introduction, Resolution of Version~1 Defects, and Honest Scope}
+\label{sec:intro}
+
+A collection of $N$ lines through the origin in $\R^d$ spanned by unit vectors $v_1, \dots, v_N \in S^{d-1}$ is \emph{equiangular} with common angle $\arccos\alpha$ ($\alpha \in (0, 1)$) if $|\langle v_i, v_j \rangle| = \alpha$ for all $i \neq j$. Writing $q \coloneqq 1/\alpha > 1$, the scaled Gram matrix takes the canonical form
+\begin{equation}\label{eq:gram-seidel}
+  G \;=\; q I_N - S \;\succeq\; 0, \qquad \rank(G) \;\le\; d,
+\end{equation}
+where $S = (S_{ij}) \in \{-1, 0, +1\}^{N \times N}$ is a symmetric \emph{Seidel matrix} ($S_{ii} = 0$, $S_{ij} = \pm 1$ for $i \neq j$)~\cite{LemmensSeidel1973}. Let $N(d)$ denote the maximum number of real equiangular lines in $\R^d$, and $N_\alpha(d)$ the maximum at fixed cosine $\alpha$. Since Lemmens and Seidel~\cite{LemmensSeidel1973}, determining $N(d)$ and $N_\alpha(d)$ has connected spectral graph theory, lattices, coding theory, and spherical codes~\cite{BukhCox2020,JiangTidorYaoZhangZhao2021,GreavesSyatriadi2024,LinMunemasaTaniguchiYoshino2025}. Recently, Djaljapayan, Liao, and Yu~\cite{DjaljapayanLiaoYu2026} resolved the last three open maxima through dimension $41$, proving $N(18) = 57$, $N(19) = 72$, and $N(20) = 90$, alongside sharp fixed-angle intervals $N_{1/q}(d) = d + k$ ($k \in \{7, 23\}$), a quadratic-irrational conference-matrix family, and $N_{1/7}(10) = 12$, $N_{1/7}(11) = 13$.
+
+\paragraph{Major Upgrade Over Version~1.}
+Version~1 of \texttt{ARR-2026-2PKV0NF5DW8MTVFF} was a four-page companion verification note with four documented defects: (i) absence of any Gram realization for dimension $19$ ($N(19) = 72$) despite the title covering dimensions $18$--$20$; (ii) erroneous attribution of generalized Hamming weight lower bounds $d_j(C)$ to rational $LDL^T$ rank checks; (iii) an unspecified Seidel sign convention in $G = 20 I_{56} - (S + I_{28}) \otimes J_2$ and unprinted border/Paley Gram constructions; and (iv) purely scalar $\mathbb{N}/\Z$ Lean lemmas with overclaimed scope and zero original theorems. This self-contained second version resolves every defect and introduces five general theorems:
+\begin{enumerate}
+  \item \emph{Exact ordered-field $LDL^T$ realization and switching-class SNF invariance (Theorem~\ref{thm:ldlt}):} Formalizes zero-float realization over $\Q$ and $\Q(\sqrt{p})$ and proves $\SNF(G)$ is an exact switching-class invariant of integer equiangular Gram matrices.
+  \item \emph{Explicit $\Z^{24}$ Golay--Leech chain $276 \supset 176 \supset 126 \supset 90 \supset 72$ closing dimension $19$, $\R^{18}$ hyperplane barrier, six exact integral SNFs, and rigorous Wei GHW proof (Theorem~\ref{thm:golay}):} Constructs the $72$-line $\R^{19}$ Gram matrix directly as a nested octad section inside $V_{20}(90)$, proves that nested coordinate/octad sections in $\R^{18}$ peak at $56 < 57 = N(18)$, computes $\SNF(G_N)$ for all six optimal dimensions $d \in \{18, \dots, 23\}$, and cleanly separates Wei's coding-theoretic lower bound $d_2(C) = 150$~\cite{Wei1991} from exact $LDL^T$ rank certification.
+  \item \emph{Universal Seidel--Kronecker $\GL_{nt}(\Z)$ block collapse, $\SL_{2n}(\Z)$ conjugation, prime-local $t^2$-SNF scaling, sign-convention dichotomy, and explicit $u \times u$ border extensions (Theorem~\ref{thm:seidel}):} Proves an exact unimodular collapse for arbitrary $A \in \Z^{n \times n}$ and $t \ge 2$, explains the rank-$49$ vs.\ rank-$56$ sign dichotomy on $T(8)$ completely, and gives the explicit Schur-complement border-extension criterion for all $u \ge 1$.
+  \item \emph{Universal all-non-square-$p$, all-$t \ge 2$ Paley conference-matrix sharpness via Galois trace (Theorem~\ref{thm:paley}):} Gives a self-contained five-line proof of $N_{1/(t\sqrt{p}+t-1)}((2t-1)h) = 2ht$ for every non-square $p = 2h - 1$ admitting a symmetric conference matrix $C_{2h}$ (in particular every non-square Paley prime power $p = r^{2k+1} \equiv 1 \pmod 4$~\cite{Paley1933}) and every $t \ge 2$, accompanied by explicit zero-float $\Q(\sqrt{p})$ $LDL^T$ Gram certifications for $p \in \{5, 13, 17, 29\}$ and the $p = 9$ counterexample via $T(7)$ proving sharpness of the non-square condition (Remark~\ref{rem:paley-square}).
+  \item \emph{Complete two-parameter block-clique integral SNF classification (Theorem~\ref{thm:block}):} Determines the exact closed-form integral SNF of $G(2b-1; b^m)$ and $G(2b-1; b^m, 1)$ for all $b \ge 2$ and $m \ge 2$, subsuming $N_{1/7}(10) = 12$ and $N_{1/7}(11) = 13$ at $(b, m) = (4, 3)$.
+\end{enumerate}
+
+\paragraph{Honest Verification Scope and Attribution.}
+All upper-bound Niemeier root-type branch exclusions for $N(18) = 57$, $N(19) = 72$, $N(20) = 90$, the Bukh--Cox asymptotic slope bounds for $k \in \{7, 23\}$, and the quadratic-irrational conference-matrix family statement of~\cite[Theorem~5.2]{DjaljapayanLiaoYu2026} are due to Djaljapayan--Liao--Yu~\cite{DjaljapayanLiaoYu2026}, the $57$-line $\R^{18}$ configuration is due to Lin--Munemasa--Taniguchi--Yoshino~\cite{LinMunemasaTaniguchiYoshino2025}, and the analytical proofs of Theorems~\ref{thm:ldlt}--\ref{thm:block} below are completely self-contained.
+The self-auditing verifier \texttt{scripts/\allowbreak verify\_\allowbreak equiangular\_\allowbreak v2.py} ($8{,}618$ AST nodes, \texttt{float\_literals=0}, \texttt{float\_calls=0}, \texttt{true\_divs=0}, \texttt{banned\_imports=0}) verifies $804$ exact assertions over $\Z$, $\Q$, and $\Q(\sqrt{p})$, complemented by $7/7$ adversarial tests in \texttt{tests/\allowbreak test\_\allowbreak equiangular\_\allowbreak v2.py}.
+The standalone Mathlib-free Lean~4.36.0 package \texttt{EquiangularSNF} formalizes $20$ modular algebraic, $2\times 2$/$3\times 3$ block-matrix, Wei subcode-support, Galois-trace, and SNF-divisibility theorems under \texttt{-DwarningAsError=true} with zero \texttt{sorryAx} and zero \texttt{Lean.ofReduceBool}; it does not formalize general $n\times n$ SNF algorithms, general finite linear codes, or Euclidean vector-space libraries.
+
+\section{Exact Ordered-Field \texorpdfstring{$LDL^T$}{LDLT} Realization and Switching SNF Invariance}
+\label{sec:ldlt}
+
+For any integer matrix $M \in \Z^{p \times q}$ with $r_0 = \min(p, q)$, its unique Smith normal form $\SNF(M) = (s_1, \dots, s_r, 0^{r_0 - r})$ ($s_i > 0$, $s_i \mid s_{i+1}$) classifies its unimodular equivalence class $M \sim_{\Z} N$ ($P M Q = N$ for $P \in \GL_p(\Z)$, $Q \in \GL_q(\Z)$)~\cite{Newman1972}.
+
+\begin{theorem}[Ordered-Field Pivoted $LDL^T$ Certification, Switching SNF Invariance, and Spectral Bounds]
+\label{thm:ldlt}
+Let $K \subseteq \R$ be any ordered field (in particular $K = \Q$ or $K = \Q(\sqrt{p})$ for squarefree $p > 1$), and let $G = q I_N - S \in K^{N \times N}$ be symmetric with $q \in K_{>1}$ and $S_{ii} = 0$, $S_{ij} \in \{\pm 1\}$ ($i \neq j$).
+\begin{enumerate}
+  \item \emph{Exact pivoted $LDL^T$ realization:} The matrix $G$ is positive semidefinite of exact rank $r$ if and only if there exist a permutation matrix $P$, a unit lower-triangular matrix $L \in K^{N \times N}$, and $D = \diag(d_1, \dots, d_r, 0^{N-r})$ with $d_1, \dots, d_r \in K_{>0}$ such that $P G P^T = L D L^T$. In that case, $G$ is the exact Gram matrix of $N$ equiangular lines in $\R^r$ at cosine $1/q$ (whose $N \times r$ unit-vector frame $V$ is unique up to right orthogonal transformation in $O(r)$).
+  \item \emph{Unimodular switching-class SNF invariance:} For every sign vector $\epsilon \in \{\pm 1\}^N$ with $D_\epsilon \coloneqq \diag(\epsilon_1, \dots, \epsilon_N)$, the switched Gram matrix $G^\epsilon \coloneqq D_\epsilon G D_\epsilon = q I_N - D_\epsilon S D_\epsilon$ preserves PSD, rank, and eigenvalues; moreover, when $q \in \Z$, $D_\epsilon \in \GL_N(\Z)$ implies $\SNF(G^\epsilon) = \SNF(G)$. In particular, if $q \ge 3$ is odd and $N \ge 2$, then $G \equiv J_N \pmod 2$ has $\rank_{\F_2}(G) = 1$, forcing $s_1(G) = 1$ and $2 \mid s_2(G) \mid \dots \mid s_r(G)$ whenever $r \ge 1$.
+  \item \emph{Relative and Frobenius trace bounds:} If $G \succeq 0$ has rank $r \le d$ and $d < q^2$, then
+  \begin{equation}\label{eq:rel-bound}
+    N \;\le\; \left\lfloor \frac{d(q^2 - 1)}{q^2 - d} \right\rfloor.
+  \end{equation}
+  For any real symmetric $r \times r$ matrix $F$ and scalar $\mu \in \R$, $\|F - \mu I_r\|_F^2 = \tr(F^2) - 2\mu\tr(F) + r\mu^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) If $P G P^T = L D L^T$ with $d_1, \dots, d_r > 0$, then for every $x \in \R^N$, setting $y = L^T P x$ yields $x^T G x = \sum_{i=1}^r d_i y_i^2 \ge 0$, and $\rank(G) = \rank(D) = r$; setting $D_r \coloneqq \diag(d_1, \dots, d_r)$ and $V \coloneqq q^{-1/2} P^T L_{[:, 1:r]} D_r^{1/2} \in \R^{N \times r}$ gives $V V^T = q^{-1} G$, realizing $N$ unit vectors in $\R^r$ with off-diagonal inner products $\pm 1/q$. Conversely, if $G \succeq 0$ has rank $r$, every nonzero principal submatrix of a PSD matrix has a strictly positive diagonal entry (for if $A_{ii} = 0$ and $A_{ij} \neq 0$, the $2\times 2$ minor $-A_{ij}^2 < 0$ contradicts $A \succeq 0$); permuting a positive diagonal entry to position $(k, k)$ and taking the Schur complement preserves PSD and drops rank by~$1$ over $K$, terminating at the zero $(N - r)\times(N - r)$ remainder after exactly $r$ steps.
+
+(2) Since $D_\epsilon^T = D_\epsilon$ and $D_\epsilon^2 = I_N$, $D_\epsilon \in O(N) \cap \GL_N(\Z)$, so congruence $G \mapsto D_\epsilon G D_\epsilon$ preserves PSD, rank, spectrum, and unimodular equivalence class over $\Z$, hence $\SNF(G^\epsilon) = \SNF(G)$~\cite{Newman1972}. When $q \ge 3$ is odd and $N \ge 2$, every entry of $G$ is odd, so $G \equiv J_N \pmod 2$ has $\rank_{\F_2}(G) = 1$, which equals the number of odd invariant factors of $G$; since $N \ge 2$, $G$ contains off-diagonal entries $\pm 1$, forcing $s_1(G) = 1$ and $2 \mid s_i(G)$ for all $2 \le i \le r$.
+
+(3) Let $\lambda_1, \dots, \lambda_r > 0$ be the positive eigenvalues of $G$. Then $\sum_{i=1}^r \lambda_i = \tr(G) = q N$ and $\sum_{i=1}^r \lambda_i^2 = \tr(G^2) = N(q^2 + N - 1)$. By Cauchy--Schwarz, $(q N)^2 \le r N (q^2 + N - 1) \le d N (q^2 + N - 1)$. Dividing by $N \ge 1$ gives $N(q^2 - d) \le d(q^2 - 1)$, proving~\eqref{eq:rel-bound} (at $q = 5$, yielding the classical caps $61, 76, 96$ for $d = 18, 19, 20$~\cite{LemmensSeidel1973}). Expanding $\tr((F - \mu I_r)^2) = \tr(F^2) - 2\mu \tr(F) + r\mu^2$ gives the Frobenius identity (at $d = 18$, $N = 58$, $\mu = 16$, $\tr(F) = 290$, $\tr(F^2) = 4756$, yielding $\|F - 16 I_{18}\|_F^2 = 84 < 10^2$ and clique cap $4 \cdot 232 = 928 < 60 \cdot 18 - 84 = 996$ as in~\cite{DjaljapayanLiaoYu2026}).
+\end{proof}
+
+\section{Explicit \texorpdfstring{$\Z^{24}$}{Z24} Golay--Leech Chain \texorpdfstring{$276 \supset \dots \supset 72$}{276 -> ... -> 72}, Dimension 18, Exact SNFs, and Generalized Hamming Weights}
+\label{sec:golay}
+
+Let $G_{23} \subset \F_2^{23}$ be the binary cyclic $[23, 12, 7]$ Golay code generated by $g(x) = 1 + x + x^5 + x^6 + x^7 + x^9 + x^{11}$ (\texttt{0xAE3}), with exact weight enumerator $\{0:1,\; 7:253,\; 8:506,\; 11:1288,\; 12:1288,\; 15:506,\; 16:253,\; 23:1\}$. Its $253$ weight-$7$ codewords (\emph{heptads} $\mathcal{H}$) form the Witt Steiner system $S(4, 7, 23)$ with incidence numbers $(\lambda_0, \dots, \lambda_4) = (253, 77, 21, 5, 1)$, and any two distinct heptads $H_1, H_2 \in \mathcal{H}$ satisfy $|H_1 \cap H_2| \in \{1, 3\}$ (because $H_1 \oplus H_2 \in G_{23}$ has even weight $\ge 8$, so $14 - 2|H_1 \cap H_2| \in \{8, 12\}$). Likewise, any heptad $H \in \mathcal{H}$ and any weight-$8$ codeword (\emph{octad} $O \in \mathcal{O}$) satisfy $|H \cap O| \in \{0, 2, 4\}$ (with exact multiplicities $15$, $168$, $70$).
+
+\begin{theorem}[Explicit $\Z^{24}$ Realization, Complete Nested $\R^{23}$--$\R^{19}$ Hierarchy, $\R^{18}$ Barrier, Exact SNFs, and Wei GHW Bound]
+\label{thm:golay}
+Define $276$ integer vectors in $\Z^{24}$ (indexed by $\{0, \dots, 22\} \sqcup \{23\}$) by
+\begin{equation}\label{eq:x276}
+  x_i \;\coloneqq\; 6 e_i + 3 e_{23} \quad (0 \le i \le 22),
+  \qquad
+  x_H \;\coloneqq\; \sum_{i \in H} 2 e_i - \sum_{i \notin H} e_i - e_{23} \quad (H \in \mathcal{H}),
+\end{equation}
+and let $X_{276} \in \Z^{276 \times 24}$ have rows $\{x_i\} \cup \{x_H\}$. Then:
+\begin{enumerate}
+  \item \emph{Exact $\Z^{24}$ realization of the $276$ equiangular lines in $\R^{23}$:} Every row of $X_{276}$ is orthogonal to $w \coloneqq (1^{23}, -2) \in \Z^{24}$ and satisfies $X_{276} X_{276}^T = 9 G_{276}$, where $G_{276} = 5 I_{276} - S_{276}$ has diagonal~$5$, off-diagonal entries $\pm 1$ ($\langle x_i, x_j \rangle / 9 = 1$, $\langle x_i, x_H \rangle / 9 = 1$ if $i \in H$ else $-1$, $\langle x_{H_1}, x_{H_2} \rangle / 9 = |H_1 \cap H_2| - 2$), exact rank~$23$, and $G_{276}^2 = 60 G_{276}$.
+  \item \emph{Complete nested hyperplane hierarchy $276 \supset 176 \supset 126 \supset 90 \supset 72$ closing dimension $19$:} For any two octads $O_1, O_2 \in \mathcal{O}$ with $|O_1 \cap O_2| = 2$, write $O_1 \cap O_2 = \{a, b\}$ and define the four integer linear functionals in $\Z^{24}$:
+  \[
+    u_1 \coloneqq e_a - e_{23}, \qquad
+    u_2 \coloneqq \mathbf{1}_{O_1} - 2 e_{23}, \qquad
+    u_3 \coloneqq e_b - e_{23}, \qquad
+    u_4 \coloneqq \mathbf{1}_{O_2} - 2 e_{23}.
+  \]
+  Setting $V_{23-j} \coloneqq \{x \in X_{276} : \langle u_1, x \rangle = \dots = \langle u_j, x \rangle = 0\}$ ($0 \le j \le 4$) produces a strictly nested chain of equiangular line configurations at $\cos\theta = 1/5$ realizing the exact maximum $N(d)$ in every dimension $d \in \{23, 22, 21, 20, 19\}$:
+  \begin{equation}\label{eq:nested-chain}
+    |V_{23}| = 276 \;\supset\; |V_{22}| = 176 \;\supset\; |V_{21}| = 126 \;\supset\; |V_{20}| = 90 \;\supset\; |V_{19}| = 72,
+  \end{equation}
+  with exact pivoted $LDL^T$ ranks $23, 22, 21, 20, 19$. Moreover, adjoining any fifth coordinate functional $u(c)$ ($c \notin \{a, b\}$) or octad functional $u(O_3)$ ($O_3 \notin \{O_1, O_2\}$) to $V_{19}$ cuts to at most $56 < 57 = N(18)$ lines, whereas the explicit $57$-line configuration $G_{57}$ ($45$ matched edges of $K_{10}$ plus $12$ directed-arc blocks of $K_4$~\cite{LinMunemasaTaniguchiYoshino2025}) achieves exact rank~$18$ with $\tr(G_{57}) = 285$ and $\tr(G_{57}^2) = 4617$.
+  \item \emph{Exact integral Gram Smith normal forms:} All six optimal configurations satisfy Theorem~\ref{thm:ldlt}(2)'s $\F_2$-parity law ($s_1 = 1$, $2 \mid s_2 \mid \dots \mid s_r$) with exact SNFs
+  \begin{align*}
+    \SNF(G_{276}) &= (1,\; 2^{21},\; 6,\; 0^{253}), &
+    \SNF(G_{176}) &= (1,\; 2^{20},\; 20,\; 0^{154}), \\
+    \SNF(G_{126}) &= (1,\; 2^{18},\; 10^2,\; 0^{105}), &
+    \SNF(G_{90})  &= (1,\; 2^{18},\; 120,\; 0^{70}), \\
+    \SNF(G_{72})  &= (1,\; 2^{16},\; 12,\; 36,\; 0^{53}), &
+    \SNF(G_{57})  &= (1,\; 2^{16},\; 4,\; 0^{39}).
+  \end{align*}
+  \item \emph{Generalized Hamming weights of the $[276, 23]$ binary evaluation code $C$:} Let $L_{276} \coloneqq \operatorname{span}_{\Z}(X_{276}) \subset w^\perp \cap \Z^{24}$ with dual lattice $L_{276}^* \coloneqq \{\ell \in w^\perp \otimes \Q : \langle \ell, x \rangle \in \Z \;\forall x \in X_{276}\}$, and define the $[276, 23]$ binary evaluation code $C \coloneqq \{(\langle \ell, x \rangle \bmod 2)_{x \in X_{276}} : \ell \in L_{276}^*\} \subset \F_2^{276}$. The normalized functionals $\ell_1 \coloneqq u_1/3$, $\ell_2 \coloneqq u_2/6$, $\ell_3 \coloneqq u_3/3$, $\ell_4 \coloneqq u_4/6$ belong to $L_{276}^*$ with $\langle \ell_r, x \rangle \in \{-1, 0, +1\}$ for every $x \in X_{276}$, so their mod-$2$ evaluations agree identically with the non-orthogonality indicators $\mathbf{1}_{\langle u_r, x \rangle \neq 0}$, each have exact weight $100$ (for $u_1$: $23$ axes plus $77$ heptads containing $a$; for $u_2$: $15$ axes outside $O_1$ plus $15 + 70 = 85$ heptads with $|H \cap O_1| \in \{0, 4\}$), and span a $4$-dimensional binary subcode of $C$ with weight distribution $\{100^9, 112^3, 132^3\}$. This yields explicit upper bounds $d_1(C) \le 100$, $d_2(C) \le 150$, $d_3(C) \le 186$, $d_4(C) \le 204$ ($276 - |V_{23-j}|$). Conversely, for \emph{any} binary linear code $C$ with minimum distance $d_1(C) = 100$, Wei's subcode-support identity forces $d_2(C) \ge \lceil \frac{3}{2} d_1(C) \rceil = 150$, proving $d_2(C) = 150$ directly (independently of $LDL^T$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Direct inner products in $\Z^{24}$ give: $\langle x_i, w \rangle = 6(1) + 3(-2) = 0$; $\langle x_H, w \rangle = 7(2) + 16(-1) + (-1)(-2) = 0$; $\|x_i\|^2 = 36 + 9 = 45 = 9 \cdot 5$; $\langle x_i, x_j \rangle = 3 \cdot 3 = 9 = 9 \cdot 1$ ($i \neq j$); $\|x_H\|^2 = 7 \cdot 4 + 16 \cdot 1 + 1 = 45 = 9 \cdot 5$; $\langle x_i, x_H \rangle = 6(2) - 3 = 9$ if $i \in H$ and $6(-1) - 3 = -9$ if $i \notin H$; and for distinct heptads $H_1, H_2$ with $m = |H_1 \cap H_2| \in \{1, 3\}$,
+\[
+  \langle x_{H_1}, x_{H_2} \rangle \;=\; 4 m + 2(7 - m)(-2) + (23 - 14 + m)(1) + 1 \;=\; 9(m - 2) \;\in\; \{-9, +9\}.
+\]
+Hence $X_{276} X_{276}^T = 9 G_{276}$, certifying $G_{276} \succeq 0$ and $\rank(G_{276}) \le 23$. The top-left $23\times 23$ block $4 I_{23} + J_{23}$ has determinant $4^{22} \cdot 27 > 0$, forcing $\rank(G_{276}) = 23$. Moreover, summing outer products over the $23$ axis rows and $253$ heptad rows using the Steiner parameters $(\lambda_0, \lambda_1, \lambda_2) = (253, 77, 21)$ yields the exact $24\times 24$ matrix identity
+\[
+  X_{276}^T X_{276} \;=\; 540 I_{24} - 20 w w^T.
+\]
+Since $X_{276} w = \mathbf{0}$, multiplying on the left by $X_{276}$ and on the right by $X_{276}^T$ gives $(9 G_{276})^2 = 540 (9 G_{276})$, hence $G_{276}^2 = 60 G_{276}$ directly (equivalently, $S_{276} = 5 I_{276} - G_{276}$ has eigenvalues $+5$ of multiplicity $253$ and $-55$ of multiplicity $23$).
+
+(2) Evaluate $\langle u_r, x \rangle$ explicitly on~\eqref{eq:x276}:
+\begin{itemize}
+  \item $\langle u_1, x_i \rangle = 6\delta_{ia} - 3 \neq 0$ for all $i$, while $\langle u_1, x_H \rangle = (2 \text{ if } a \in H \text{ else } -1) - (-1) \in \{3, 0\}$, vanishing iff $a \notin H$. Thus $V_{22} = \{x_H : a \notin H\}$ has cardinality $253 - \lambda_1 = 253 - 77 = 176$.
+  \item $\langle u_2, x_H \rangle = (2|H \cap O_1| - (8 - |H \cap O_1|)) - 2(-1) = 3(|H \cap O_1| - 2)$, vanishing iff $|H \cap O_1| = 2$. Among the $168$ heptads with $|H \cap O_1| = 2$, by symmetry of the $8$ points of $O_1$, exactly $\frac{2}{8} \cdot 168 = 42$ contain $a$, leaving $|V_{21}| = 168 - 42 = 126$.
+  \item Intersecting further with $b \notin H$ ($b \in O_1 \setminus \{a\}$): each of the $\binom{8}{2} = 28$ pairs in $O_1$ lies in $168 / 28 = 6$ heptads with $|H \cap O_1| = 2$. By inclusion--exclusion, $|V_{20}| = 168 - 42 - 42 + 6 = 90$.
+  \item Finally, let $O_2 \in \mathcal{O}$ satisfy $O_1 \cap O_2 = \{a, b\}$. Every $H \in V_{20}$ meets $O_1 \setminus \{a, b\}$ in $2$ points and avoids $\{a, b\}$, so $V_{19} = \{x_H \in V_{20} : |H \cap O_2| = 2\}$. The Mathieu group $M_{23} = \operatorname{Aut}(G_{23})$ acts transitively on $\mathcal{O}$, and the octad stabilizer $\operatorname{Stab}_{M_{23}}(O_1) \cong 2^4 \rtimes A_7$ acts transitively on all $280$ octads $O_2 \in \mathcal{O}$ meeting $O_1$ in $2$ points (preserving $X_{276}$ up to coordinate permutation); hence all ordered pairs $(O_1, O_2)$ with $|O_1 \cap O_2| = 2$ produce isomorphic Gram matrices $G_{72}$ with identical cardinality, rank, SNF, and $\R^{18}$ section maxima. Direct exact enumeration on $G_{23}$ (certified on a representative pair in Suite~2 and across all $280/280$ octads $O_2$ meeting $O_1$ in $2$ points in \texttt{pytest}) confirms $|V_{19}| = 72$, exact pivoted $LDL^T$ ranks $22, 21, 20, 19$ for $V_{22}, V_{21}, V_{20}, V_{19}$, and exhaustive search over all $504$ remaining octads $O_3$ and $21$ remaining coordinates $c$ yields maximum size $56 < 57$.
+\end{itemize}
+For $d = 18$, identifying $V(K_{10}) = (\Z/9\Z) \cup \{\infty\}$ with $\{0,1,2,3\} \sqcup \mathcal{C}_4$ (where $\mathcal{C}_4$ is the set of $6$ directed Hamilton cycles of $K_4$) and letting $p(B) \in A_9 \subset \R^{10}$ denote the projection of $\mathbf{1}_B$ onto $\mathbf{1}_{10}^\perp$ with $\langle p(B), p(C) \rangle = 2|B \cap C| - \frac{1}{5}|B||C|$, taking the $45$ matched-edge vectors $(p(\{i\}), p(e)) \in A_9 \oplus A_9$ ($i \in \Z/9\Z$, $e \in E_i$ of a $1$-factorization of $K_{10}$) together with the $12$ vectors $(p(B_{u \to v}), \mathbf{0}) \in A_9 \oplus A_9$ where $B_{u \to v} = (\{0,1,2,3\} \setminus \{u\}) \cup \{c \in \mathcal{C}_4 : u \to v \in c\}$~\cite{LinMunemasaTaniguchiYoshino2025} gives the exact integer matrix $G_{57}$, certified PSD of rank~$18$ by exact rational $LDL^T$ in Suite~1.
+
+(3) Exact integral Smith normal forms of $G_{276}, G_{176}, G_{126}, G_{90}, G_{72}, G_{57}$ are computed with zero floating-point arithmetic via pure-integer unimodular elimination in Suites~1--2 of \texttt{verify\_equiangular\_v2.py} (with universality over all $(O_1, O_2)$ with $|O_1 \cap O_2| = 2$ following by $M_{23}$-transitivity above).
+
+(4) From the inner-product evaluations in part~(2), $\langle u_1, x_i \rangle \in \{\pm 3\}$, $\langle u_1, x_H \rangle \in \{0, 3\}$, $\langle u_2, x_i \rangle \in \{0, -6\}$, and $\langle u_2, x_H \rangle = 3(|H \cap O_1| - 2) \in \{-6, 0, 6\}$, so $\ell_1 = u_1/3, \ell_2 = u_2/6, \ell_3 = u_3/3, \ell_4 = u_4/6$ lie in $L_{276}^*$ with $\langle \ell_r, x \rangle \in \{-1, 0, +1\}$ for all $x \in X_{276}$. Thus $(\langle \ell_r, x \rangle \bmod 2)_{x \in X_{276}} \in C$ coincides exactly with the support indicator $\mathbf{1}_{\langle u_r, x \rangle \neq 0}$; exact $\F_2$ enumeration verifies that $\{\ell_1, \ell_2, \ell_3, \ell_4\}$ are linearly independent over $\F_2$ with the $15$ nonzero combinations having weights $\{100^9, 112^3, 132^3\}$ and cumulative support sizes $100, 150, 186, 204$. For any $2$-dimensional binary subcode $D = \{0, c_1, c_2, c_1 + c_2\} \subset C$, each coordinate in $\supp(D)$ equals $1$ in exactly two of the three nonzero codewords $c_1, c_2, c_1 + c_2$, so $2|\supp(D)| = w(c_1) + w(c_2) + w(c_1 + c_2) \ge 3 d_1(C)$~\cite{Wei1991}. When $d_1(C) = 100$ (established via the dual minimum norm $5/3$ in~\cite{DjaljapayanLiaoYu2026}), $|\supp(D)| \ge 150$, which matches $|X_{276} \setminus V_{21}| = 150$ and proves $d_2(C) = 150$ directly. (Similarly, for $d_3(C)$, any $3$-dimensional subcode with $k$ words of weight $100$ and $7 - k$ words of weight $\ge 112$ inside support $s \le 185$ satisfies $100k + 112(7 - k) \le 4s \le 740$, forcing $k \ge 4$~\cite{DjaljapayanLiaoYu2026}.)
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_equiangular_snf_v2.pdf}
+\caption{(a) Exact nested Golay--Leech hyperplane chain $276 \to 176 \to 126 \to 90 \to 72$ across $d = 23, \dots, 19$ and the $\R^{18}$ hyperplane barrier ($56 < 57 = N(18)$; Theorem~\ref{thm:golay}). (b) Universal Paley Galois-trace obstruction gap $4ht(t - 1) - 1 > 0$ across $p \in \{5, 13, 17, 29\}$ and $t \in \{2, 3, 4\}$ (Theorem~\ref{thm:paley}). (c) Closed-form block-clique largest SNF invariant factor $2b^2$ vs.\ $2b^2(b - 1)/\gcd(2, b)$ for $m = 3$, $b \in \{2, \dots, 6\}$ (Theorem~\ref{thm:block}).}
+\label{fig:overview}
+\end{figure}
+
+\section{Universal Seidel--Kronecker Block Collapse, Sign Dichotomy, and Border Extensions}
+\label{sec:seidel}
+
+We now establish a general integral SNF, spectral, and border-extension theory for Seidel--Kronecker inflated Gram matrices, resolving both the sign-convention ambiguity and finite-sample restriction of version~1.
+
+\begin{theorem}[Universal Seidel--Kronecker Collapse, Prime-Local $t^2$-SNF Scaling, Sign Dichotomy, and Border Extensions]
+\label{thm:seidel}
+Let $A \in \Z^{n \times n}$ be any integer matrix, $Q \in \Z$, and $t \ge 2$. Define the $nt \times nt$ inflated matrix $G_{Q, t}(A) \coloneqq Q I_{nt} - A \otimes J_t$.
+\begin{enumerate}
+  \item \emph{Universal unimodular $\GL_{nt}(\Z)$ block collapse and $\SL_{2n}(\Z)$ conjugation at $Q = bt$:} For every $A \in \Z^{n \times n}$, $Q \in \Z$, and $t \ge 2$,
+  \begin{equation}\label{eq:sk-collapse}
+    G_{Q, t}(A) \;\sim_{\Z}\; Q I_{n(t - 2)} \;\oplus\; C(A; Q, t),
+    \qquad
+    C(A; Q, t) \;\coloneqq\; \begin{pmatrix} Q I_n - t A & -A \\ \mathbf{0} & Q I_n \end{pmatrix},
+  \end{equation}
+  via unimodular factors $U, V \in \GL_{nt}(\Z)$ with $\det(U)\det(V) = +1$.
+  When $Q = b t$ ($b \in \Z$), the $\SL_{2n}(\Z)$ unimodular factors $P = \begin{psmallmatrix} I_n & \mathbf{0} \\ t I_n & I_n \end{psmallmatrix}$ and $Q' = \begin{psmallmatrix} I_n & \mathbf{0} \\ -t I_n & I_n \end{psmallmatrix}$ satisfy
+  \begin{equation}\label{eq:sk-sl2n}
+    P\, C(A; bt, t)\, Q' \;=\; \begin{pmatrix} b t I_n & -A \\ \mathbf{0} & t(b I_n - A) \end{pmatrix}.
+  \end{equation}
+  Consequently, for every prime $p$ such that $A \in \GL_n(\Z_{(p)})$,
+  \begin{equation}\label{eq:sk-plocal}
+    C(A; bt, t) \;\sim_{\Z_{(p)}}\; I_n \;\oplus\; b t^2 (b I_n - A).
+  \end{equation}
+  \item \emph{Spectrum and sign-convention dichotomy:} Let $n \ge 2$ and let $S \in \{-1, 0, +1\}^{n \times n}$ be a symmetric Seidel matrix with largest eigenvalue $\lambda_{\max} > 0$ of multiplicity $k$ and smallest eigenvalue $\lambda_{\min}$, and set $A = S + I_n$, $b = \lambda_{\max} + 1$, $Q = bt$ ($q = bt - 1 > 1$). Then $G_{bt, t}(S + I_n) \succeq 0$ has exact rank $nt - k$, realizing $nt$ equiangular lines in $\R^{nt - k}$ at cosine $1/(bt - 1)$ (with the integral SNF collapse of part~(1) applying whenever $Q = bt \in \Z$, in particular whenever $\lambda_{\max} \in \Z$). Conversely, under the opposite sign convention $S' = -S$, the matrix $G_{bt, t}(-S + I_n)$ has minimum eigenvalue $t(\lambda_{\max} + \lambda_{\min})$ on $\R^n \otimes \mathbf{1}_t$; whenever $\lambda_{\max} + \lambda_{\min} > 0$, $G_{bt, t}(-S + I_n)$ is strictly positive definite of full rank $nt$ (zero rank drop).
+  \item \emph{Circulant $r$-regular perturbations and explicit Schur-complement border extensions:}
+  \begin{enumerate}
+    \item[(a)] Let $A_r \in \{0, 1\}^{t \times t}$ be the adjacency matrix of any $r$-regular symmetric circulant graph on $t$ vertices ($0 \le r < t$), and set $Q \coloneqq bt - 2r$ ($q = Q - 1$). If $Q > 2r$ (automatic whenever $b \ge 5$ since $Q - 2r = bt - 4r > (b - 4)t \ge t > 0$), then
+    \[
+      G_{Q, t, r}(S, A_r) \;\coloneqq\; Q I_{nt} - (S + I_n) \otimes J_t + 2 I_n \otimes A_r
+    \]
+    has diagonal $q$, off-diagonal entries $\pm 1$, is PSD, and has exact rank $nt - k$.
+    \item[(b)] Suppose $t$ is even and let $\zeta \in \{\pm 1\}^t$ satisfy $\zeta^T \mathbf{1}_t = 0$, setting $z \coloneqq \mathbf{1}_n \otimes \zeta \in \{\pm 1\}^{nt}$. Adjoining $u \ge 1$ border lines to $G_{Q, t}(S + I_n)$ ($r = 0$, $Q = q + 1 = bt$) via cross-block $z \mathbf{1}_u^T$ and $u \times u$ corner $G_{\mathrm{ext}} = (q - 1) I_u + J_u$ (off-diagonal $+1$) or $(q + 1) I_u - J_u$ (off-diagonal $-1$) yields a PSD $(nt + u) \times (nt + u)$ equiangular Gram matrix of exact rank $nt - k + u$ whenever, respectively,
+    \begin{equation}\label{eq:border-schur}
+      u(nt - q - 1) \;<\; (q - 1)(q + 1)
+      \qquad\text{or}\qquad
+      u(nt + q + 1) \;<\; (q + 1)^2.
+    \end{equation}
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let $P_t \in \SL_t(\Z)$ satisfy $P_t e_1 = \mathbf{1}_t$ and $P_t e_j = e_j$ ($2 \le j \le t$), so $P_t^{-1}$ subtracts row~$1$ from rows $2, \dots, t$. Then $P_t^{-1} I_t P_t = I_t$ and $P_t^{-1} J_t P_t = \begin{psmallmatrix} t & \mathbf{1}_{t-1}^T \\ \mathbf{0} & \mathbf{0}_{t-1} \end{psmallmatrix}$. Let $\Pi_{n, t} \in O(nt) \cap \GL_{nt}(\Z)$ denote the Kronecker commutation (perfect-shuffle) permutation matrix satisfying $\Pi_{n, t} (A \otimes B) \Pi_{n, t}^T = B \otimes A$. Conjugating $G_{Q, t}(A)$ by $(I_n \otimes P_t) \Pi_{n, t}^T \in \GL_{nt}(\Z)$ (which preserves determinant since $\det(\Pi_{n, t})\det(\Pi_{n, t}^T) = 1$) gives
+\[
+  \Pi_{n, t}(I_n \otimes P_t)^{-1} G_{Q, t}(A) (I_n \otimes P_t) \Pi_{n, t}^T
+  \;=\; Q I_{nt} - (P_t^{-1} J_t P_t) \otimes A
+  \;=\; \begin{pmatrix} Q I_n - t A & -A \otimes \mathbf{1}_{t-1}^T \\ \mathbf{0} & Q I_{n(t-1)} \end{pmatrix}.
+\]
+For $t \ge 3$, subtracting block-column~$2$ from block-columns $3, \dots, t$ clears all $-A$ blocks in columns $3, \dots, t$ while creating $-Q I_n$ entries in block-row~$2$, columns $3, \dots, t$; adding block-rows $3, \dots, t$ to block-row~$2$ then eliminates every $-Q I_n$ without affecting block-row~$1$, isolating $Q I_{n(t-2)}$ and proving~\eqref{eq:sk-collapse}.
+For $Q = bt$, direct block multiplication yields
+\begin{align*}
+  \begin{pmatrix} I_n & \mathbf{0} \\ t I_n & I_n \end{pmatrix}
+  \begin{pmatrix} t(b I_n - A) & -A \\ \mathbf{0} & b t I_n \end{pmatrix}
+  \begin{pmatrix} I_n & \mathbf{0} \\ -t I_n & I_n \end{pmatrix}
+  &\;=\;
+  \begin{pmatrix} I_n & \mathbf{0} \\ t I_n & I_n \end{pmatrix}
+  \begin{pmatrix} b t I_n & -A \\ -b t^2 I_n & b t I_n \end{pmatrix} \\
+  &\;=\;
+  \begin{pmatrix} b t I_n & -A \\ \mathbf{0} & t(b I_n - A) \end{pmatrix},
+\end{align*}
+proving~\eqref{eq:sk-sl2n}. If $A \in \GL_n(\Z_{(p)})$, left-multiplying~\eqref{eq:sk-sl2n} by $\begin{psmallmatrix} I_n & \mathbf{0} \\ t(bI_n - A)A^{-1} & I_n \end{psmallmatrix}$ yields $\begin{psmallmatrix} bt I_n & -A \\ b t^2 (b I_n - A) A^{-1} & \mathbf{0} \end{psmallmatrix}$, and clearing $bt I_n$ via the unit pivot $-A$ yields $I_n \oplus b t^2 (b I_n - A) A^{-1} \sim_{\Z_{(p)}} I_n \oplus b t^2 (b I_n - A)$, proving~\eqref{eq:sk-plocal}.
+
+(2) Since $J_t$ has eigenvalues $t$ (on $\R\mathbf{1}_t$) and $0$ (on $\mathbf{1}_t^\perp$, mult.\ $t - 1$), $\spec(G_{Q, t}(S + I_n)) = \{Q^{n(t-1)}\} \cup \{Q - t(\lambda + 1) : \lambda \in \spec(S)\}$. Setting $Q = t(\lambda_{\max} + 1)$ gives $0$ with multiplicity $k$ and strictly positive remaining eigenvalues, hence PSD of rank $nt - k$. Replacing $S$ by $-S$ yields eigenvalues $Q - t(1 - \lambda) = t(\lambda_{\max} + \lambda) \ge t(\lambda_{\max} + \lambda_{\min}) > 0$ on $\R^n \otimes \mathbf{1}_t$, forcing full rank $nt$. (In particular, for the triangular graph $T(8)$ on $\binom{8}{2} = 28$ pairs with convention $S_{ij} = +1$ if $|e_i \cap e_j| = 1$ and $-1$ if disjoint, $\spec(S) = \{9^7, (-3)^{21}\}$, so $q = 19, t = 2$ gives rank $56 - 7 = 49$, whereas $-S$ gives eigenvalues $\{20^{28}, 12^{21}, 36^7\}$ and full rank $56$, resolving version~1's sign-convention error.)
+
+(3a) Because $A_r \mathbf{1}_t = r \mathbf{1}_t$, on $\R^n \otimes \mathbf{1}_t$ the matrix $G_{Q, t, r}(S, A_r)$ acts as $(Q + 2r) I_n - t(S + I_n) = t(\lambda_{\max} I_n - S) \succeq 0$ of rank $n - k$; on $\R^n \otimes \mathbf{1}_t^\perp$ it acts as $I_n \otimes (Q I_{t-1} + 2 A_r|_{\mathbf{1}_t^\perp})$, whose smallest eigenvalue satisfies $Q + 2\theta_{\min}(A_r) \ge Q - 2r > 0$. Since $A_r$ has zero diagonal and entries $\{0, 1\}$, $G_{Q, t, r}$ has diagonal $Q - 1 = q$ and off-diagonal entries $\pm 1$.
+
+(3b) Because $\zeta^T \mathbf{1}_t = 0$, $z = \mathbf{1}_n \otimes \zeta$ lies in $\R^n \otimes \mathbf{1}_t^\perp$, so $G_{Q, t}(S + I_n) z = Q z$ with $z^T z = nt$. Hence the $u \times u$ generalized Schur complement of $G_{Q, t}(S + I_n)$ in the bordered matrix $\begin{psmallmatrix} G_{Q, t} & z \mathbf{1}_u^T \\ \mathbf{1}_u z^T & G_{\mathrm{ext}} \end{psmallmatrix}$ is
+\[
+  S_u \;=\; G_{\mathrm{ext}} - \frac{z^T z}{Q} J_u \;=\; G_{\mathrm{ext}} - \frac{nt}{q + 1} J_u.
+\]
+For $G_{\mathrm{ext}} = (q - 1) I_u + J_u$, $S_u$ has eigenvalues $q - 1 > 0$ (mult.\ $u - 1$) and $(q - 1) + u(1 - \frac{nt}{q+1})$, which is strictly positive iff $u(nt - q - 1) < (q - 1)(q + 1)$. For $G_{\mathrm{ext}} = (q + 1) I_u - J_u$, the eigenvalues are $q + 1 > 0$ and $(q + 1) - u(1 + \frac{nt}{q+1}) > 0 \iff u(nt + q + 1) < (q + 1)^2$. In either case, $S_u \succ 0$ increases rank by exactly $u$, yielding $nt + u$ lines in $\R^{nt - k + u}$.
+\end{proof}
+
+\begin{remark}[Explicit $q = 19$ Extensions and Bukh--Cox Sharp Intervals]
+At $T(8)$ ($n = 28$, $b = 10$, $k = 7$, $t = 2$, $q = 19$, $nt = 56$), criterion~\eqref{eq:border-schur} holds for $u \in \{1, \dots, 9\}$ (off-diagonal $+1$) and $u \in \{1, \dots, 5\}$ (off-diagonal $-1$), giving explicit $57$-line ($\R^{50}$) and $58$-line ($\R^{51}$) Gram realizations matching the Bukh--Cox sharp interval $[d_-, d_+] = [49, 51]$ ($N_{1/19}(d) = d + 7$). Combined with the exact integer squared-radical floor $\lfloor L_k Q \rfloor$ ($L_7 = 72/(7\sqrt{10} + 2)$, $L_{23} = 600/(23\sqrt{26} + 2)$) from~\cite{BukhCox2020,DjaljapayanLiaoYu2026}, Suite~3 certifies exact rational $LDL^T$ Gram realizations at $q = 19$ ($u \in \{0, 1, 2\}$), exact integer interval-endpoint inequalities $d_- \le d_+$ at $q \in \{19, 111, 321, 5601\}$ with zero floats, and the exact $t^2$-SNF scaling on $T(6)$ across $t \in \{2, 3, 4, 5\}$.
+\end{remark}
+
+\section{Universal All-\texorpdfstring{$p$}{p} Paley Galois-Trace Sharpness and Block-Clique SNF Classification}
+\label{sec:paley-block}
+
+We next establish two completely self-contained infinite families: a quadratic-irrational conference-matrix family whose exact optimality holds for \emph{all} $t \ge 2$ via a five-line Galois-trace proof over $\Q(\sqrt{p})$, and a two-parameter rational block-clique family with complete closed-form integral SNFs.
+
+\begin{theorem}[Universal Conference-Matrix Equiangular Sharpness for All $t \ge 2$]
+\label{thm:paley}
+Let $h \ge 1$ be any integer such that $p \coloneqq 2h - 1$ is not a perfect square and there exists a symmetric conference matrix $C_{2h} \in \{-1, 0, +1\}^{2h \times 2h}$ satisfying $C_{2h}^T = C_{2h}$, $\diag(C_{2h}) = \mathbf{0}$, and $C_{2h}^2 = p I_{2h}$ (in particular, every \emph{non-square} Paley prime power $p = r^{2k+1} \equiv 1 \pmod 4$, including every prime $p \equiv 1 \pmod 4$~\cite{Paley1933}). Then for \emph{every} integer $t \ge 2$, setting $\alpha_{p, t} \coloneqq \frac{1}{t\sqrt{p} + t - 1}$ and $d \coloneqq (2t - 1)h$,
+\begin{equation}\label{eq:paley-exact}
+  N_{\alpha_{p, t}}\!\big((2t - 1)h\big) \;=\; 2ht.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Lower bound ($\ge 2ht$):} Since $C_{2h}^2 = p I_{2h}$ and $\tr(C_{2h}) = 0$, $C_{2h}$ has eigenvalues $+\sqrt{p}$ and $-\sqrt{p}$, each of multiplicity $h$. Consider the $2ht \times 2ht$ Gram matrix over $\Z[\sqrt{p}] \subset \Q(\sqrt{p})$:
+\[
+  G_{p, t} \;\coloneqq\; \big(t\sqrt{p} + t\big) I_{2ht} - (C_{2h} + I_{2h}) \otimes J_t.
+\]
+Its diagonal entries equal $t\sqrt{p} + t - 1 = \alpha_{p, t}^{-1}$ and its off-diagonal entries lie in $\{-1, +1\}$. On $\R^{2h} \otimes \mathbf{1}_t^\perp$, $G_{p, t}$ acts as $(t\sqrt{p} + t) I_{2h(t-1)} \succ 0$; on $\R^{2h} \otimes \mathbf{1}_t$, it acts as $(t\sqrt{p} + t) I_{2h} - t(C_{2h} + I_{2h}) = t(\sqrt{p} I_{2h} - C_{2h})$, which has eigenvalues $0$ (mult.\ $h$) and $2t\sqrt{p} > 0$ (mult.\ $h$). Hence $G_{p, t} \succeq 0$ has exact rank $2ht - h = (2t - 1)h$, realizing $2ht$ equiangular lines in $\R^{(2t-1)h}$ at cosine $\alpha_{p, t}$.
+
+\emph{Matching upper bound ($\le 2ht$ via Galois trace):} Suppose for contradiction that $N \coloneqq 2ht + 1$ equiangular lines exist in $\R^{(2t-1)h}$ at cosine $\alpha_{p, t}$, with Gram matrix $G = (t\sqrt{p} + t - 1) I_N - S \succeq 0$ of rank $\le (2t - 1)h$. Set $M \coloneqq S + I_N \in \{-1, +1\}^{N \times N}$, so $\tr(M^2) = N^2 = (2ht + 1)^2$ and $G = (t\sqrt{p} + t) I_N - M$. Because $\nullity(G) \ge N - (2t - 1)h = h + 1$, the real number $\lambda \coloneqq t + t\sqrt{p}$ is an eigenvalue of the \emph{integer} matrix $M$ with multiplicity $k \ge h + 1$. Since $p$ is not a perfect square, the characteristic polynomial of $M$ lies in $\Z[x]$, so the Galois conjugate $\bar{\lambda} \coloneqq t - t\sqrt{p} \neq \lambda$ is also an eigenvalue of $M$ with the exact same multiplicity $k \ge h + 1$. Summing their squares yields
+\[
+  (2ht + 1)^2 \;=\; \tr(M^2) \;\ge\; k\big(\lambda^2 + \bar{\lambda}^2\big) \;\ge\; (h + 1) \cdot 2 t^2 (1 + p) \;=\; (h + 1)(4 h t^2).
+\]
+However, for all $h \ge 1$ and $t \ge 2$,
+\[
+  (h + 1)(4 h t^2) - (2ht + 1)^2 \;=\; 4 h t(t - 1) - 1 \;\ge\; 8 - 1 \;=\; 7 \;>\; 0,
+\]
+a contradiction. This proves~\eqref{eq:paley-exact}.
+\end{proof}
+
+\begin{remark}[Sharpness of the Non-Square Hypothesis and Attribution]
+\label{rem:paley-square}
+The quadratic-irrational conference-matrix family was introduced in~\cite[Theorem~5.2]{DjaljapayanLiaoYu2026}; Theorem~\ref{thm:paley} isolates a five-line Galois-trace proof over $\Q(\sqrt{p})$ that applies uniformly to all non-square $p = 2h - 1$ and all $t \ge 2$. The non-square hypothesis is genuinely necessary: at the smallest square Paley prime power $p = 9 = 3^2 \equiv 1 \pmod 4$ ($h = 5$, $t = 2$, $d = 15$, $\alpha_{9, 2} = 1/7$), a symmetric Paley conference matrix $C_{10}$ exists, yet $\lambda = 2 + 2\sqrt{9} = 8 \in \Z$ has no distinct Galois conjugate, and the triangular graph $T(7)$ ($S_{ij} = +1$ if $|e_i \cap e_j| = 1$, $-1$ if disjoint) yields $21 > 20 = 2ht$ equiangular lines in $\R^{15}$ at cosine $1/7$ (certified PSD of exact rank~$15$ by exact rational $LDL^T$ in \texttt{pytest}).
+\end{remark}
+
+\begin{theorem}[Universal Two-Parameter Block-Clique Cosine-$\frac{1}{2b-1}$ SNF Classification]
+\label{thm:block}
+For any integers $b \ge 2$ and $m \ge 2$, set $q \coloneqq 2b - 1$ and define the two symmetric equiangular Gram matrices
+\begin{align*}
+  G(q; b^m) &\;\coloneqq\; 2b I_{mb} - 2 \diag(J_b, \dots, J_b) + J_{mb} \;\in\; \Z^{mb \times mb}, \\
+  G(q; b^m, 1) &\;\coloneqq\; 2b I_{mb + 1} - 2 \diag(J_b, \dots, J_b, J_1) + J_{mb + 1} \;\in\; \Z^{(mb+1) \times (mb+1)}.
+\end{align*}
+Then both matrices have diagonal $q$ and off-diagonal entries $\pm 1$, are positive semidefinite of exact ranks $m(b - 1) + 1$ and $m(b - 1) + 2$ (realizing $mb$ lines in $\R^{m(b-1)+1}$ and $mb + 1$ lines in $\R^{m(b-1)+2}$ at cosine $1/(2b - 1)$), and satisfy the exact closed-form integral Smith normal forms:
+\begin{enumerate}
+  \item For $m = 2$, $\SNF(G(2b - 1; b, b)) = \big(1,\; (2b)^{2b - 2},\; 0\big)$; for all $m \ge 3$ and $b \ge 2$, with $g \coloneqq \gcd(m - 2, b)$,
+  \begin{equation}\label{eq:block-snf}
+    \SNF\big(G(2b - 1; b^m)\big) \;=\; \Big(1,\; 2^{m - 2},\; 2g,\; (2b)^{m(b - 2)},\; \frac{2 b^2}{g},\; 0^{m - 1}\Big).
+  \end{equation}
+  \item For all $m \ge 2$ and $b \ge 2$, with $g_1 \coloneqq \gcd(m - 1, b)$,
+  \begin{equation}\label{eq:block-snf-1}
+    \SNF\big(G(2b - 1; b^m, 1)\big) \;=\; \Big(1,\; 2^{m - 1},\; 2 g_1,\; (2b)^{m(b - 2)},\; \frac{2 b^2 (b - 1)}{g_1},\; 0^{m - 1}\Big).
+  \end{equation}
+  \item In particular, specializing $(b, m) = (4, 3)$ ($q = 7$) yields $12$ lines in $\R^{10}$ ($\SNF = (1, 2^2, 8^6, 32, 0^2)$) and $13$ lines in $\R^{11}$ ($\SNF = (1, 2^2, 4, 8^6, 48, 0^2)$), matching the relative bound~\eqref{eq:rel-bound} ($\lfloor 48 \cdot 10 / 39 \rfloor = 12$, $\lfloor 48 \cdot 11 / 38 \rfloor = 13$) and proving $N_{1/7}(10) = 12$ and $N_{1/7}(11) = 13$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{PSD and rank:} On the orthogonal complement $\bigoplus_{k=1}^m \mathbf{1}_b^\perp$ (dimension $m(b - 1)$), both matrices act as $2b I_{m(b-1)} \succ 0$. On the $m$-dimensional block-constant subspace of $G(q; b^m)$, the matrix acts as $2b I_m - 2b I_m + b J_m = b J_m$, which has eigenvalues $mb > 0$ (mult.\ $1$) and $0$ (mult.\ $m - 1$), proving $G(q; b^m) \succeq 0$ of rank $m(b - 1) + 1$. For $G(q; b^m, 1)$, on the $(m + 1)$-dimensional block-constant plus singleton subspace (weighted by $\diag(b I_m, 1)$), the quotient matrix is $\begin{psmallmatrix} b J_m & \mathbf{1}_m \\ b \mathbf{1}_m^T & 2b - 1 \end{psmallmatrix}$, whose restriction to the $2$-dimensional span of $(\mathbf{1}_m, 0)$ and $(0, 1)$ has trace $mb + 2b - 1 > 0$ and determinant $mb(2b - 1) - mb = 2mb(b - 1) > 0$, while its kernel on $(\mathbf{1}_m^\perp, 0)$ has dimension $m - 1$; hence $G(q; b^m, 1) \succeq 0$ of exact rank $m(b - 1) + 2$.
+
+\emph{Exact unimodular SNF reduction for (1):} Inside each $b \times b$ block $k \in \{1, \dots, m\}$, subtract row~$1$ from rows $2, \dots, b$ and column~$1$ from columns $2, \dots, b$. All off-block entries vanish outside the $(1, 1)$ corner of each block, while the $k$-th diagonal block becomes
+\[
+  \begin{pmatrix} 2b - 1 & -2b \mathbf{1}_{b-1}^T \\ -2b \mathbf{1}_{b-1} & 2b(I_{b-1} + J_{b-1}) \end{pmatrix}.
+\]
+For $b = 2$, this matrix is already the $2\times 2$ diagonal block $\begin{psmallmatrix} 2b - 1 & -2b(b-1) \\ -2b & 2b^2 \end{psmallmatrix}$ with empty $(2b) I_{m(b-2)}$ factor. For $b \ge 3$, inside each block subtract row~$2$ from rows $3, \dots, b$, add columns $3, \dots, b$ to column~$2$, then add rows $3, \dots, b$ to row~$1$ and subtract rows $3, \dots, b$ from row~$2$. This decouples $(2b) I_{b-2}$ in every block (yielding $(2b) I_{m(b-2)}$ globally) and leaves on rows $\{r_1^{(k)}, r_2^{(k)}\}$ and columns $\{c_1^{(k)}, c_2^{(k)}\}$ the same diagonal $2\times 2$ block $\begin{psmallmatrix} 2b - 1 & -2b(b-1) \\ -2b & 2b^2 \end{psmallmatrix}$ coupled by $+1$ on $(r_1^{(k)}, c_1^{(\ell)})$ ($k \neq \ell$). Adding $b$ times $c_1^{(k)}$ to $c_2^{(k)}$ inside each block produces the exact $2m \times 2m$ matrix
+\[
+  M_{2m} \;=\; \begin{pmatrix} (2b - 2) I_m + J_m & b J_m \\ -2b I_m & \mathbf{0}_m \end{pmatrix}.
+\]
+Subtracting column~$1$ of block-column~$2$ from columns $2, \dots, m$ of block-column~$2$ isolates $0^{m-1}$ and leaves a single right-hand column $b \mathbf{1}_m$. Adding block-row~$2$ to block-row~$1$ gives $\begin{psmallmatrix} -2 I_m + J_m & b \mathbf{1}_m \\ -2b I_m & \mathbf{0}_m \end{psmallmatrix}$. Using the unit pivot $(1, 1) = -1$ (adding row~$1$ to rows $2, \dots, m$, subtracting $2b$ times row~$1$ from row $m + 1$, and clearing row~$1$ by column operations) isolates $I_1$ and leaves
+\[
+  \begin{pmatrix} 2(J_{m-1} - I_{m-1}) & 2b \mathbf{1}_{m-1} \\ -2b \mathbf{1}_{m-1}^T & -2b^2 \\ -2b I_{m-1} & \mathbf{0}_{m-1} \end{pmatrix}.
+\]
+When $m = 2$, $J_1 - I_1 = 0$, leaving $\begin{psmallmatrix} 0 & 2b \\ -2b & -2b^2 \\ -2b & 0 \end{psmallmatrix} \sim_{\Z} \diag(2b, 2b)$, which combines with $I_1 \oplus (2b) I_{2(b-2)} \oplus 0_1$ to give $(1, (2b)^{2b-2}, 0)$.
+When $m \ge 3$, subtracting row~$1$ from rows $2, \dots, m - 1$ and adding columns $2, \dots, m - 1$ to column~$1$ inside the top-left $(m - 1) \times (m - 1)$ block reduces $2(J_{m-1} - I_{m-1})$ to $2(m - 2)$ in $(1, 1)$ and $-2 I_{m-2}$ on rows/columns $2, \dots, m - 1$; because every entry in columns $2, \dots, m - 1$ of the lower rows is divisible by~$2$, $-2 I_{m-2}$ decouples $2 I_{m-2}$ cleanly and leaves the $3\times 2$ core
+\[
+  \begin{pmatrix} 2(m - 2) & 2b \\ -2b(m - 1) & -2b^2 \\ -2b & 0 \end{pmatrix}
+  \;\sim_{\Z}\;
+  \begin{pmatrix} 2(m - 2) & 2b \\ 0 & -2b^2 \\ -2b & 0 \end{pmatrix},
+\]
+whose entry gcd is $\gcd(2(m - 2), 2b) = 2g$ and whose $2\times 2$ minor gcd is $\gcd(-4(m - 2)b^2, 4b^2, -4b^3) = 4b^2$. Thus its exact SNF is $(2g, 2b^2/g)$, establishing~\eqref{eq:block-snf} (noting $1 \mid 2 \mid 2g \mid 2b \mid 2b^2/g$).
+
+\emph{Exact unimodular SNF reduction for (2):} Applying the identical within-block decoupling to the $m$ size-$b$ blocks of $G(q; b^m, 1)$ isolates $(2b) I_{m(b-2)} \oplus 0^{m-1}$ and leaves the $(2m + 1) \times (m + 2)$ matrix
+\[
+  \begin{pmatrix} (2b - 2) I_m + J_m & b \mathbf{1}_m & \mathbf{1}_m \\ -2b I_m & \mathbf{0}_m & \mathbf{0}_m \\ \mathbf{1}_m^T & b & 2b - 1 \end{pmatrix}.
+\]
+Adding block-row~$2$ to block-row~$1$, then subtracting column $m + 2$ from columns $1, \dots, m$ and $b$ times column $m + 2$ from column $m + 1$ transforms this to
+\[
+  \begin{pmatrix} -2 I_m & \mathbf{0}_m & \mathbf{1}_m \\ -2b I_m & \mathbf{0}_m & \mathbf{0}_m \\ -(2b - 2)\mathbf{1}_m^T & -2b(b - 1) & 2b - 1 \end{pmatrix}.
+\]
+Using the unit pivot $(1, m + 2) = 1$ (subtracting row~$1$ from rows $2, \dots, m$, subtracting $(2b - 1)$ times row~$1$ from row $2m + 1$, and clearing row~$1$ by column operations) isolates $I_1$. On rows $2, \dots, m$, the entries are $(2\mathbf{1}_{m-1},\; -2 I_{m-1},\; \mathbf{0})$; using $-2 I_{m-1}$ to clear columns $2, \dots, m$ in rows $m + 2, \dots, 2m$ (subtracting $b$ times row~$j$) and in row $2m + 1$ (subtracting $(b - 1)$ times rows $2, \dots, m$, shifting entry $(2m + 1, 1)$ to $2b - 2(m - 1)(b - 1) = 2(m - 1) - 2b(m - 2)$) decouples $2 I_{m-1}$ and leaves on columns $\{1, m + 1\}$ the duplicate rows $(-2b, 0)$ plus $(2(m - 1) - 2b(m - 2),\; -2b(b - 1))$. Subtracting $(m - 2)$ times $(-2b, 0)$ from the last row yields the exact $2\times 2$ core
+\[
+  \begin{pmatrix} -2b & 0 \\ 2(m - 1) & -2b(b - 1) \end{pmatrix},
+\]
+whose entry gcd is $\gcd(2b, 2(m - 1), 2b(b - 1)) = 2 g_1$ and whose determinant magnitude is $4 b^2 (b - 1)$. Hence its SNF is $(2 g_1,\; 2b^2(b - 1)/g_1)$, establishing~\eqref{eq:block-snf-1} (with $2 \mid 2g_1 \mid 2b \mid 2b^2(b - 1)/g_1$). Part~(3) follows immediately from~\eqref{eq:rel-bound}, \eqref{eq:block-snf}, and~\eqref{eq:block-snf-1} at $(b, m) = (4, 3)$.
+\end{proof}
+
+\section{Zero-Float Certificates, Lean~4.36.0 Formalization, and Open Directions}
+\label{sec:verify}
+
+The pure-integer / exact-$\Q$ / exact-$\Q(\sqrt{p})$ verifier \texttt{scripts/\allowbreak verify\_\allowbreak equiangular\_\allowbreak v2.py} audits its own AST ($8{,}618$ nodes, $0$ float literals, $0$ float calls, $0$ true divisions, $0$ banned imports) and passes $804$ exact assertions across five theorem suites (recorded in \texttt{data/\allowbreak verification\_\allowbreak report.json}), supplemented by $7/7$ adversarial tests in \texttt{tests/\allowbreak test\_\allowbreak equiangular\_\allowbreak v2.py} (testing switching-congruence SNF invariance on $G_{72}$, all $280/280$ octads $O_2$ with $|O_1 \cap O_2| = 2$ yielding $72$ lines, $X_{276}^T X_{276} = 540 I_{24} - 20 w w^T$, the $4$-dimensional dual-lattice binary subcode of $C$, the $p = 9$ triangular-graph $T(7)$ counterexample, Paley $p = 29$ exact $\Q(\sqrt{29})$ $LDL^T$ for $60$ lines in $\R^{45}$, and Theorem~\ref{thm:block} at $(m, b) = (6, 7)$). Table~\ref{tab:certs} summarizes representative certified instances.
+
+\begin{table}[t]
+\centering
+\caption{Selected zero-float certified equiangular line systems from \texttt{data/\allowbreak verification\_\allowbreak report.json} illustrating Theorems~\ref{thm:ldlt}--\ref{thm:block}.}
+\label{tab:certs}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccll@{}}
+\toprule
+System / Operator Instance & $d$ & $N$ & Field & Verified $\SNF(G)$ / Metric \\
+\midrule
+Golay--Leech $V_{23}$ ($X_{276}$, Thm.~\ref{thm:golay}) & $23$ & $276$ & $\Z$ & $(1, 2^{21}, 6, 0^{253})$ \\
+Golay--Leech $V_{22}$ ($a \notin H$, Thm.~\ref{thm:golay}) & $22$ & $176$ & $\Z$ & $(1, 2^{20}, 20, 0^{154})$ \\
+Golay--Leech $V_{21}$ ($|H \cap O_1|=2$, Thm.~\ref{thm:golay}) & $21$ & $126$ & $\Z$ & $(1, 2^{18}, 10^2, 0^{105})$ \\
+Golay--Leech $V_{20}$ ($a,b \notin H$, Thm.~\ref{thm:golay}) & $20$ & $90$ & $\Z$ & $(1, 2^{18}, 120, 0^{70})$ \\
+Golay--Leech $V_{19}$ ($O_1 \cap O_2=\{a,b\}$, Thm.~\ref{thm:golay}) & $19$ & $72$ & $\Z$ & $(1, 2^{16}, 12, 36, 0^{53})$ \\
+LMTY $K_{10}+K_4$ ($G_{57}$, Thm.~\ref{thm:golay}) & $18$ & $57$ & $\Z$ & $(1, 2^{16}, 4, 0^{39})$ \\
+$T(6)$ core $C(A_{15}; 30, 5)$ (Thm.~\ref{thm:seidel}) & $70$ & $75$ & $\Z$ & core: $(1, 2^9, 6^5, 150^5, 300, 600^4)$ \\
+$T(8)$ $q=19$, $u=0,1,2$ (Thm.~\ref{thm:seidel}) & $49$--$51$ & $56$--$58$ & $\Q$ & PSD ranks $49,50,51$ (vs.\ $56$ for $-S$) \\
+Paley $p \in \{5,13,17,29\}$, $t=2$ (Thm.~\ref{thm:paley}) & $9,21,27,45$ & $12,28,36,60$ & $\Q(\sqrt{p})$ & Gaps $23,55,71,119 > 0$ \\
+Paley $p \in \{5,13,17\}$, $t=3$ (Thm.~\ref{thm:paley}) & $15,35,45$ & $18,42,54$ & $\Q(\sqrt{p})$ & Gaps $71,167,215 > 0$ \\
+Block-clique $G(7;4^3)$ (Thm.~\ref{thm:block}) & $10$ & $12$ & $\Z$ & $(1, 2^2, 8^6, 32, 0^2)$ \\
+Block-clique $G(7;4^3,1)$ (Thm.~\ref{thm:block}) & $11$ & $13$ & $\Z$ & $(1, 2^2, 4, 8^6, 48, 0^2)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The standalone Mathlib-free Lean~4.36.0 package \texttt{lean/EquiangularSNF/} formalizes $20$ modular theorems under \texttt{-DwarningAsError=true}, audited in \texttt{data/lean\_axioms\_audit.txt} (zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}, zero warnings; $5$ zero-axiom kernels, $7$ strictly constructive in \texttt{[propext, Quot.sound]}, $8$ in \texttt{[propext, Classical.choice, Quot.sound]}; Table~\ref{tab:lean}).
+
+\begin{table}[t]
+\centering
+\caption{Summary of the $20$ standalone Lean~4.36.0 theorems in \texttt{lean/EquiangularSNF/} (\texttt{-DwarningAsError=true}, zero Mathlib, zero \texttt{sorryAx}).}
+\label{tab:lean}
+\small
+\begin{tabular}{@{}lcp{8.7cm}@{}}
+\toprule
+Lean Module & Count & Formalized Content \\
+\midrule
+\texttt{LDLTAndSwitching.lean} & 5 & Cleared-denominator $2\times 2$ pivoted $LDL^T$ quadratic-form identity; $2\times 2$ switching-congruence invariance of det/trace/diagonal; general Cauchy--Schwarz relative bound algebra; Frobenius shift identity; dim-$18$ clique-degree cap. \\
+\texttt{GolayLeechGHW.lean} & 5 & Exact $\Z^{24}$ orthogonality and inner-product identities for $X_{276} \perp (1^{23}, -2)$; nested chain counts $276 \to 176 \to 126 \to 90 \to 72$; general Wei $2$-dim subcode-support bound $d_2 \ge \lceil 3 d_1 / 2 \rceil$; weight-$100$ five-lift Diophantine equation; $d_3(C)$ $k \ge 4$ and average-square inequalities. \\
+\texttt{SeidelKroneckerSNF.lean} & 5 & Exact $\SL_2(\Z)$ conjugation for $C(A; bt, t)$; exact $\SL_3(\Z)$ block collapse of $Q I_3 - a J_3$; opposite sign-convention positivity; circulant perturbation positivity; Schur-complement border-extension criterion. \\
+\texttt{PaleyAndBlockClique.lean} & 5 & Galois-conjugate squared-sum identity in $\Z[\sqrt{p}]$; universal Paley Galois-trace contradiction $(2ht+1)^2 < (h+1)(4ht^2)$ for all $h \ge 1, t \ge 2$; block-clique $2\times 2$ core SNF determinants and divisibility chains for $G(2b-1; b^m)$ and $G(2b-1; b^m, 1)$; cosine-$1/7$ relative caps. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Open Directions.}
+Three concrete questions remain open beyond the results proved here:
+\begin{enumerate}
+  \item \emph{Exact $d_4(C) = 204$ proof for the $[276, 23, 100]$ code:} Theorem~\ref{thm:golay}(2) establishes the upper bound $d_4(C) \le 204$ ($276 - 72 = 204$); an elementary self-contained coding-theoretic proof of the matching lower bound $d_4(C) \ge 204$ (without appealing to the full $N(19) = 72$ classification) remains open.
+  \item \emph{Global $p$-bad primes in Seidel--Kronecker SNFs:} Theorem~\ref{thm:seidel}(1) settles $\SNF_{\Z_{(p)}}(C(A; bt, t))$ completely whenever $A \in \GL_n(\Z_{(p)})$; characterizing the exact $p$-adic interaction when $p \mid \gcd(t, \det_{\mathrm{nz}}(A))$ (such as $t = 3$ on $T(6)$, where the invariant factor $18$ of $A_{15}$ merges with $Q = 18$) for arbitrary strongly regular graphs remains open.
+  \item \emph{Non-square composite conference matrices in Theorem~\ref{thm:paley}:} Theorem~\ref{thm:paley} applies to every symmetric conference matrix $C_{2h}$ with non-square $p = 2h - 1$ (including $p = 45$ if a symmetric $C_{46}$ exists, and all non-square prime powers $p = r^{2k+1} \equiv 1 \pmod 4$, whereas square prime powers such as $p = 9$ fail by Remark~\ref{rem:paley-square}); classifying higher-degree cyclotomic Galois-trace obstructions for circulant Seidel seeds of degree $\ge 3$ over $\Q$ is a natural next step.
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

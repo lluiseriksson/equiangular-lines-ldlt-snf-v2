@@ -1,0 +1,25 @@
+import EquiangularSNF
+
+#print axioms EquiangularSNF.ldlt_2x2_quadratic_identity
+#print axioms EquiangularSNF.switching_2x2_det_trace_invariance
+#print axioms EquiangularSNF.relative_bound_inequality
+#print axioms EquiangularSNF.frobenius_shift_identity
+#print axioms EquiangularSNF.dim18_clique_degree_cap
+
+#print axioms EquiangularSNF.x276_orthogonality_and_norms
+#print axioms EquiangularSNF.nested_golay_leech_chain_counts
+#print axioms EquiangularSNF.wei_d2_subcode_support_bound
+#print axioms EquiangularSNF.weight100_five_lifts_identity
+#print axioms EquiangularSNF.ghw_d3_min_words_and_avg_square
+
+#print axioms EquiangularSNF.seidel_kronecker_sl2_conjugation
+#print axioms EquiangularSNF.seidel_kronecker_t3_collapse
+#print axioms EquiangularSNF.opposite_sign_convention_positivity
+#print axioms EquiangularSNF.circulant_perturbation_positivity
+#print axioms EquiangularSNF.border_extension_schur_positivity
+
+#print axioms EquiangularSNF.galois_conjugate_square_sum
+#print axioms EquiangularSNF.paley_galois_trace_contradiction
+#print axioms EquiangularSNF.block_clique_core_det_and_divisibility
+#print axioms EquiangularSNF.block_clique_singleton_det_and_divisibility
+#print axioms EquiangularSNF.cosine_one_seventh_relative_caps

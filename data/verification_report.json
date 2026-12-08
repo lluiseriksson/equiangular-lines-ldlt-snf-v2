@@ -1,0 +1,373 @@
+{
+  "paper_id": "ARR-2026-2PKV0NF5DW8MTVFF",
+  "version": "v2",
+  "ast_audit": {
+    "ast_nodes": 8618,
+    "float_literals": 0,
+    "float_calls": 0,
+    "true_divs": 0,
+    "banned_imports": 0
+  },
+  "suite_counts": {
+    "suite1_ldlt_switching_bounds": 18,
+    "suite2_golay_leech_nested_snf_ghw": 593,
+    "suite3_seidel_kronecker_intervals": 42,
+    "suite4_paley_qsqrtp_galois": 29,
+    "suite5_block_clique_snf": 122
+  },
+  "total_assertions": 804,
+  "nested_r18_to_r23": [
+    {
+      "label": "V23_276",
+      "dim": 23,
+      "lines": 276,
+      "support_removed": 0,
+      "snf": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          21
+        ],
+        [
+          6,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "V22_176",
+      "dim": 22,
+      "lines": 176,
+      "support_removed": 100,
+      "snf": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          20
+        ],
+        [
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "V21_126",
+      "dim": 21,
+      "lines": 126,
+      "support_removed": 150,
+      "snf": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          10,
+          2
+        ]
+      ]
+    },
+    {
+      "label": "V20_90",
+      "dim": 20,
+      "lines": 90,
+      "support_removed": 186,
+      "snf": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          120,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "V19_72",
+      "dim": 19,
+      "lines": 72,
+      "support_removed": 204,
+      "snf": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          16
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          36,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "LMTY_57",
+      "dim": 18,
+      "lines": 57,
+      "support_removed": null,
+      "snf": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          16
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    }
+  ],
+  "max_r18_nested_in_v19": 56,
+  "t6_core_snfs": {
+    "t=2": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        24,
+        5
+      ],
+      [
+        48,
+        1
+      ],
+      [
+        96,
+        4
+      ]
+    ],
+    "t=3": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        18,
+        2
+      ],
+      [
+        54,
+        4
+      ],
+      [
+        108,
+        1
+      ],
+      [
+        216,
+        4
+      ]
+    ],
+    "t=4": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        96,
+        5
+      ],
+      [
+        192,
+        1
+      ],
+      [
+        384,
+        4
+      ]
+    ],
+    "t=5": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        150,
+        5
+      ],
+      [
+        300,
+        1
+      ],
+      [
+        600,
+        4
+      ]
+    ]
+  },
+  "paley_certified": [
+    {
+      "p": 5,
+      "m": 6,
+      "h": 3,
+      "t": 2,
+      "dim": 9,
+      "lines": 12,
+      "galois_trace_gap": 23
+    },
+    {
+      "p": 5,
+      "m": 6,
+      "h": 3,
+      "t": 3,
+      "dim": 15,
+      "lines": 18,
+      "galois_trace_gap": 71
+    },
+    {
+      "p": 13,
+      "m": 14,
+      "h": 7,
+      "t": 2,
+      "dim": 21,
+      "lines": 28,
+      "galois_trace_gap": 55
+    },
+    {
+      "p": 13,
+      "m": 14,
+      "h": 7,
+      "t": 3,
+      "dim": 35,
+      "lines": 42,
+      "galois_trace_gap": 167
+    },
+    {
+      "p": 17,
+      "m": 18,
+      "h": 9,
+      "t": 2,
+      "dim": 27,
+      "lines": 36,
+      "galois_trace_gap": 71
+    },
+    {
+      "p": 17,
+      "m": 18,
+      "h": 9,
+      "t": 3,
+      "dim": 45,
+      "lines": 54,
+      "galois_trace_gap": 215
+    },
+    {
+      "p": 29,
+      "m": 30,
+      "h": 15,
+      "t": 2,
+      "dim": 45,
+      "lines": 60,
+      "galois_trace_gap": 119
+    }
+  ],
+  "block_clique_m3": [
+    {
+      "b": 2,
+      "q": 3,
+      "lines_3b": 6,
+      "dim_3b": 4,
+      "max_snf_3b": 8,
+      "lines_3b1": 7,
+      "dim_3b1": 5,
+      "max_snf_3b1": 4
+    },
+    {
+      "b": 3,
+      "q": 5,
+      "lines_3b": 9,
+      "dim_3b": 7,
+      "max_snf_3b": 18,
+      "lines_3b1": 10,
+      "dim_3b1": 8,
+      "max_snf_3b1": 36
+    },
+    {
+      "b": 4,
+      "q": 7,
+      "lines_3b": 12,
+      "dim_3b": 10,
+      "max_snf_3b": 32,
+      "lines_3b1": 13,
+      "dim_3b1": 11,
+      "max_snf_3b1": 48
+    },
+    {
+      "b": 5,
+      "q": 9,
+      "lines_3b": 15,
+      "dim_3b": 13,
+      "max_snf_3b": 50,
+      "lines_3b1": 16,
+      "dim_3b1": 14,
+      "max_snf_3b1": 200
+    },
+    {
+      "b": 6,
+      "q": 11,
+      "lines_3b": 18,
+      "dim_3b": 16,
+      "max_snf_3b": 72,
+      "lines_3b1": 19,
+      "dim_3b1": 17,
+      "max_snf_3b1": 180
+    }
+  ]
+}

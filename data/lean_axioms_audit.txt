@@ -1,0 +1,20 @@
+'EquiangularSNF.ldlt_2x2_quadratic_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquiangularSNF.switching_2x2_det_trace_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquiangularSNF.relative_bound_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquiangularSNF.frobenius_shift_identity' depends on axioms: [propext, Quot.sound]
+'EquiangularSNF.dim18_clique_degree_cap' does not depend on any axioms
+'EquiangularSNF.x276_orthogonality_and_norms' depends on axioms: [propext, Quot.sound]
+'EquiangularSNF.nested_golay_leech_chain_counts' does not depend on any axioms
+'EquiangularSNF.wei_d2_subcode_support_bound' depends on axioms: [propext, Quot.sound]
+'EquiangularSNF.weight100_five_lifts_identity' does not depend on any axioms
+'EquiangularSNF.ghw_d3_min_words_and_avg_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquiangularSNF.seidel_kronecker_sl2_conjugation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquiangularSNF.seidel_kronecker_t3_collapse' depends on axioms: [propext, Quot.sound]
+'EquiangularSNF.opposite_sign_convention_positivity' depends on axioms: [propext, Quot.sound]
+'EquiangularSNF.circulant_perturbation_positivity' depends on axioms: [propext, Quot.sound]
+'EquiangularSNF.border_extension_schur_positivity' does not depend on any axioms
+'EquiangularSNF.galois_conjugate_square_sum' depends on axioms: [propext, Quot.sound]
+'EquiangularSNF.paley_galois_trace_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquiangularSNF.block_clique_core_det_and_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquiangularSNF.block_clique_singleton_det_and_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EquiangularSNF.cosine_one_seventh_relative_caps' does not depend on any axioms
